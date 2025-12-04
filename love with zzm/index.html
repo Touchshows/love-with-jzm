@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>朱子墨 · 生日快乐</title>
+<style>
+  :root {
+    --bg: #0b132b;
+    --panel: #1c2541;
+    --accent: #ff8fb1;
+    --accent-2: #7bdff2;
+    --text: #e5e5e5;
+    --muted: #9aa5c0;
+    --glow: 0 0 20px rgba(255, 143, 177, 0.45);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; font-family: "Fira Sans", "Noto Sans SC", system-ui, -apple-system;
+    background: radial-gradient(circle at 20% 20%, rgba(255,143,177,0.08), transparent 30%),
+                radial-gradient(circle at 80% 0%, rgba(123,223,242,0.1), transparent 35%),
+                linear-gradient(135deg, #0b132b, #151a36 45%, #0b132b);
+    color: var(--text); min-height: 100vh; overflow-x: hidden;
+  }
+  header {
+    text-align: center; padding: 64px 16px 32px; position: relative;
+  }
+  header h1 { font-size: clamp(32px, 6vw, 54px); margin: 0; letter-spacing: 1px; }
+  header p { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+  .stars { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .star { position:absolute; width:2px; height:2px; background: #fff; opacity:.7; border-radius:50%; animation: twinkle 4s infinite ease-in-out; }
+  @keyframes twinkle { 0%,100% {opacity:.2;} 50% {opacity:1;} }
+  main { width: min(1200px, 94vw); margin: auto; display: grid; gap: 24px; padding: 0 0 64px; }
+  section {
+    background: rgba(28,37,65,0.75);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: var(--glow);
+    border-radius: var(--radius);
+    padding: 20px 20px 16px;
+    backdrop-filter: blur(8px);
+  }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: .5px; }
+  .timer { display:flex; gap:10px; flex-wrap:wrap; }
+  .timer .box {
+    flex:1 1 120px; min-width:120px;
+    padding:16px; text-align:center;
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(255,143,177,0.14), rgba(123,223,242,0.12));
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .timer .num { font-size:32px; font-weight:700; }
+  .timeline { position: relative; padding-left: 16px; }
+  .timeline::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background: rgba(255,255,255,0.15); }
+  .event { margin: 10px 0 10px 16px; padding:12px; border-radius: 12px; background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); }
+  .event strong { color: var(--accent-2); }
+  .gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px; }
+  .card {
+    position: relative; overflow:hidden; border-radius:12px; aspect-ratio: 4/5;
+    background: #111; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; filter: saturate(1.05); }
+  .card .caption {
+    position:absolute; inset:0; padding:10px; display:flex; align-items:flex-end;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.65));
+    color:#fff; font-size:13px;
+  }
+  .music { display:flex; align-items:center; gap:12px; }
+  .music button {
+    background: var(--accent); border:none; color:#111; padding:10px 16px;
+    border-radius: 999px; cursor:pointer; font-weight:700; box-shadow: var(--glow);
+  }
+  .music button:active { transform: scale(.98); }
+  .progress { flex:1; height:8px; border-radius:999px; background: rgba(255,255,255,0.08); overflow:hidden; }
+  .progress span { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .notes { display:flex; flex-wrap:wrap; gap:10px; }
+  .note {
+    padding:12px 14px; border-radius: 12px;
+    background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);
+    min-width: 140px;
+  }
+  .wish-board { display:grid; grid-template-columns: 2fr 1fr; gap:12px; }
+  .wish-list { max-height:260px; overflow:auto; display:grid; gap:8px; }
+  .wish-item {
+    padding:10px; border-radius:10px; background: rgba(123,223,242,0.08);
+    border:1px solid rgba(123,223,242,0.2); color: var(--text);
+  }
+  .wish-form { display:grid; gap:8px; }
+  .wish-form input, .wish-form textarea {
+    width:100%; padding:10px; border-radius: 10px; border:1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05); color: var(--text);
+  }
+  .wish-form button {
+    background: var(--accent-2); color:#0b132b; border:none; padding:10px 14px;
+    border-radius: 10px; font-weight:700; cursor:pointer;
+  }
+  .danmu { position:relative; height:120px; overflow:hidden; border-radius:12px; background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); }
+  .dm { position:absolute; white-space:nowrap; font-weight:600; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,0.4); }
+  .cta { text-align:center; padding:16px; background: linear-gradient(145deg, rgba(255,143,177,0.16), rgba(123,223,242,0.14)); border-radius: var(--radius); }
+  .cta button {
+    background:#fff; color:#0b132b; border:none; padding:12px 18px; border-radius: 12px; font-weight:700; cursor:pointer;
+    box-shadow: var(--glow);
+  }
+  @media(max-width: 720px){
+    .wish-board { grid-template-columns: 1fr; }
+    header { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="stars"></div>
+  <h1>朱子墨，生日快乐！</h1>
+  <p>今天，一切浪漫与温柔都只为你闪烁。</p>
+</header>
+
+<main>
+  <section class="grid grid-2">
+    <div>
+      <h2>倒计时 · 下一次庆祝</h2>
+      <div class="timer" id="timer"></div>
+    </div>
+    <div>
+      <h2>音乐 · 专属循环</h2>
+      <div class="music">
+        <button id="play">▶ 播放</button>
+        <div class="progress"><span id="bar"></span></div>
+        <span id="time" style="width:60px; text-align:right; color:var(--muted); font-variant:tabular-nums;">0:00</span>
+      </div>
+      <audio id="audio" src="YOUR_MUSIC_URL.mp3" preload="auto"></audio>
+      <p style="margin-top:8px; color:var(--muted); font-size:13px;">提示：将心仪的歌曲地址替换掉 `YOUR_MUSIC_URL.mp3`。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>我们的时间线</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section>
+    <h2>回忆相册</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="grid grid-2">
+    <div class="wish-board">
+      <div>
+        <h2>许愿墙</h2>
+        <div class="wish-list" id="wish-list"></div>
+      </div>
+      <div>
+        <h2>写下祝福</h2>
+        <div class="wish-form">
+          <input id="wish-name" placeholder="你的名字 / 暱称" />
+          <textarea id="wish-text" rows="3" placeholder="写给朱子墨的祝福..."></textarea>
+          <button id="wish-btn">投递</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>弹幕祝福</h2>
+      <div class="danmu" id="danmu"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>短笺与心愿</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section class="cta">
+    <p style="margin:0 0 12px;">如果可以许一个愿望，我想把宇宙的所有温柔打包送给你。</p>
+    <button id="surprise">点我开启今日惊喜</button>
+  </section>
+</main>
+
+<script>
+  // 星星
+  const starBox = document.querySelector('.stars');
+  for (let i=0; i<60; i++){
+    const s=document.createElement('div'); s.className='star';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=Math.random()*4+'s'; s.style.opacity=Math.random();
+    starBox.appendChild(s);
+  }
+
+  // 倒计时：下一次生日
+  const timerBox = document.getElementById('timer');
+  function nextBirthday(){
+    const now=new Date();
+    const year = now.getMonth()>8 || (now.getMonth()===8 && now.getDate()>=12) ? now.getFullYear()+1 : now.getFullYear();
+    return new Date(year, 8, 12, 0,0,0); // 9月12日
+  }
+  function renderCountdown(){
+    const target = nextBirthday();
+    let diff = (target - new Date())/1000;
+    if(diff < 0) diff = 0;
+    const d=Math.floor(diff/86400); diff%=86400;
+    const h=Math.floor(diff/3600); diff%=3600;
+    const m=Math.floor(diff/60); const s=Math.floor(diff%60);
+    timerBox.innerHTML = ['天', '小时', '分钟', '秒'].map((label,i)=>{
+      const val=[d,h,m,s][i];
+      return `<div class="box"><div class="num">${String(val).padStart(2,'0')}</div><div>${label}</div></div>`;
+    }).join('');
+  }
+  setInterval(renderCountdown, 1000); renderCountdown();
+
+  // 时间线数据
+  const events = [
+    { date:'2022.06', title:'第一次遇见', text:'那天，光洒在你身上，我记住了夏天的颜色。' },
+    { date:'2022.10', title:'一起熬夜聊天', text:'话题从星空到海，再到我们都没说出口的默契。' },
+    { date:'2023.03', title:'第一次旅行', text:'春风、车窗、音乐，还有你。' },
+    { date:'2023.12', title:'一起跨年', text:'倒计时的烟火里，我希望时间停在此刻。' },
+    { date:'2024.05', title:'平凡日常', text:'超市、做饭、散步……平凡因你而闪耀。' },
+  ];
+  const timeline = document.getElementById('timeline');
+  events.forEach(e=>{
+    const div=document.createElement('div'); div.className='event';
+    div.innerHTML=`<strong>${e.date} · ${e.title}</strong><div style="color:var(--muted); margin-top:4px;">${e.text}</div>`;
+    timeline.appendChild(div);
+  });
+
+  // 相册：替换为你的图片
+  const photos = [
+    { url:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80', caption:'想与你分享的每一道光' },
+    { url:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80', caption:'一起吹晚风的路口' },
+    { url:'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80', caption:'有你在的旅途都很浪漫' },
+    { url:'https://images.unsplash.com/photo-1441123100240-f9f3f77ed41b?auto=format&fit=crop&w=800&q=80', caption:'把日常收进相册' },
+  ];
+  const gallery=document.getElementById('gallery');
+  photos.forEach(p=>{
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<img src="${p.url}" alt=""><div class="caption">${p.caption}</div>`;
+    gallery.appendChild(c);
+  });
+
+  // 祝福弹幕
+  const danmuBox=document.getElementById('danmu');
+  const messages=[
+    '生日快乐，永远闪闪发光！',
+    '愿你被世界温柔以待。',
+    '心想事成，开心到老！',
+    '朱子墨，今天是你主场！',
+    '所有美好，都向你奔赴。'
+  ];
+  function pushDanmu(text){
+    const span=document.createElement('div'); span.className='dm';
+    span.textContent=text;
+    span.style.top=Math.random()*80+'%';
+    span.style.left='100%';
+    span.style.fontSize=14+Math.random()*6+'px';
+    span.style.transition='transform 9s linear';
+    danmuBox.appendChild(span);
+    requestAnimationFrame(()=>{ span.style.transform='translateX(-120vw)'; });
+    setTimeout(()=> span.remove(), 9000);
+  }
+  setInterval(()=> pushDanmu(messages[Math.floor(Math.random()*messages.length)]), 2000);
+
+  // 许愿墙（本地存储）
+  const wishList=document.getElementById('wish-list');
+  const wishBtn=document.getElementById('wish-btn');
+  function loadWishes(){
+    const data=JSON.parse(localStorage.getItem('wishes')||'[]');
+    wishList.innerHTML = data.map(w=>`<div class="wish-item"><strong>${w.name||'匿名'}</strong><div style="color:var(--muted); margin-top:4px;">${w.text}</div></div>`).join('');
+  }
+  wishBtn.onclick=()=>{
+    const name=document.getElementById('wish-name').value.trim();
+    const text=document.getElementById('wish-text').value.trim();
+    if(!text) return;
+    const data=JSON.parse(localStorage.getItem('wishes')||'[]');
+    data.unshift({name,text,ts:Date.now()});
+    localStorage.setItem('wishes', JSON.stringify(data.slice(0,50)));
+    document.getElementById('wish-text').value='';
+    loadWishes();
+    pushDanmu(text);
+  };
+  loadWishes();
+
+  // 短笺
+  const notesBox=document.getElementById('notes');
+  const notes=[
+    '你是我疲惫生活的英雄梦想。',
+    '世界那么大，幸运和你并肩而行。',
+    '愿你的笑容成为岁月最温柔的注脚。',
+    '山河远阔，人间烟火，都不及你。'
+  ];
+  notes.forEach(n=>{
+    const d=document.createElement('div'); d.className='note'; d.textContent=n; notesBox.appendChild(d);
+  });
+
+  // 音乐
+  const audio=document.getElementById('audio');
+  const playBtn=document.getElementById('play');
+  const bar=document.getElementById('bar');
+  const timeLabel=document.getElementById('time');
+  playBtn.onclick=()=>{
+    if(audio.paused){ audio.play(); playBtn.textContent='⏸ 暂停'; } else { audio.pause(); playBtn.textContent='▶ 播放'; }
+  };
+  audio.ontimeupdate=()=>{
+    const p=audio.currentTime/audio.duration;
+    bar.style.width = (p*100||0)+'%';
+    const m=Math.floor(audio.currentTime/60), s=Math.floor(audio.currentTime%60);
+    timeLabel.textContent=`${m}:${String(s).padStart(2,'0')}`;
+  };
+
+  // 惊喜
+  const surprise=document.getElementById('surprise');
+  surprise.onclick=()=>{
+    const txt=["今天，你被所有星光偏爱。","愿你成为自己的光，也被温柔以待。","我在这里，陪你吹完所有生日蜡烛。"];
+    alert(txt[Math.floor(Math.random()*txt.length)]);
+    pushDanmu('💖 朱子墨生日快乐！');
+  };
+</script>
+</body>
+</html>
